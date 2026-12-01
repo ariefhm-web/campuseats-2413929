@@ -27,3 +27,8 @@ One thing the AI got wrong and how I fixed it:none
 What I asked for:I asked Chatgpt to assist me updating recently viewed features that displays menu items instead of vendors
 What I kept, changed or rejected, and why: What i changes on basically on display pages without touching the orders and authentication function. This is because the display will show an error like missing words, color when try to add a new codes into the files
 One thing the AI got wrong and how I fixed it: The new features cause the text rurn to invisible and i make changes on index.css
+
+## Week 6- Tool(s):Gemini 
+What I asked for:I asked Gemini to help me display the recently viewed item to firebase database
+What I kept, changed or rejected, and why: I make changes on useRecentlyViewed files where instead store in the local, I configured into firebase where recent.js is used as function to saved the items 
+One thing the AI got wrong and how I fixed it: 

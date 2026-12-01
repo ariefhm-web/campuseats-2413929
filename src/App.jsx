@@ -10,6 +10,7 @@ import VendorPage from './pages/VendorPage.jsx'
 import CartPage from './pages/CartPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import SeedPage from './pages/SeedPage.jsx'
 
 // App only wires things together: the router, the provider and the route table.
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="vendor/:id" element={<VendorPage />} />
           <Route path="login" element={<LoginPage />} />
+          {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
           <Route path="register" element={<RegisterPage />} />
           {/* Everything inside ProtectedRoute needs a signed-in user */}
           <Route element={<ProtectedRoute />}>

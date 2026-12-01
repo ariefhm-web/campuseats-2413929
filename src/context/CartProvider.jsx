@@ -4,8 +4,8 @@ import { CartContext } from './cart-context.js'
 
 // Owns the cart and the orders, and shares them with every component inside it.
 export function CartProvider({ children }) {
-  const [cart, setCart] = useLocalStorage('campuseats-cart', [])  // { item, qty }
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
+  const [cart, setCart] = useLocalStorage('campuseats-cart', []) // { item, qty }
+
 
   
   function addToCart(item) {
@@ -34,24 +34,14 @@ export function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
-  function placeOrder(details) {
-    const order = {
-      id: Date.now(),
-      ...details,           
-      lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
-    }
-    setOrders((prev) => [order, ...prev])
+  function clearCart() {
     setCart([])
-    return order
   }
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+  
+  const value = { cart, addToCart, changeQty, removeFromCart, clearCart, count, total }
 
-
-  const value = { cart, orders, count, total,
-     addToCart, changeQty, removeFromCart, placeOrder 
-    }
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
