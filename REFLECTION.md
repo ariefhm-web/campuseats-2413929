@@ -35,3 +35,25 @@ doc(db, 'recent', uid),
 Instead of deleting, keep a record: make Cancel set status: 'Cancelled' with updateDoc and 
 hide cancelled orders. Which is better for the shop, delete or soft-cancel?
 The soft cancel is clearly a better solution as it retains the audit trails and analysis information without disrupting any of the workflows of the vendors while delete loses all the data and history
+
+# Week 7 reflection
+1. Copy one rule from your firestore.rules (the order or the 
+menu rule) and explain it line by line: who is allowed, and which 
+condition stops everyone else.
+
+    allow create: if signedIn()
+    && request.resource.data.studentUid == request.auth.uid
+    && request.resource.data.status == 'Received'
+    && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+
+This rules is apllicable for the student who use their own account as studentUid to create and check their order initial status. If it is 'Received' by status and the vendorOwnerUid is match with the current vendor owner, the Order and status is created for student and vendor. Any mismatch causes to fail and denies the permission
+
+2. For users, vendors, menu and orders: who can read and who 
+can write each one, according to your rules?
+
+Users who is student can read role only, while users who is admin can read and write roles. Vendor can read by student, admin and vendor while write is for vendor and admin. Menu can read by all while write is for vendor, and orders can be read by student and vendor  while write for vendors and admin
+
+3.  Why is hiding the vendor buttons in React not enough to stop a 
+student changing a menu price? What actually stops it?
+
+Hiding the vendor button removes UI affordance, it does not prevent Firestore to be use. Student can open Devtools and open updateDoc() into the console. To handle this issues is on the Firestore rules. Set the vendor rule vendorOwner(vendorId) == request.auth.uid to write item changes. This rule will block student who try to attempt based on ownerUid and reject it before touch the database

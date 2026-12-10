@@ -11,10 +11,7 @@ export function useRecentlyViewed() {
   const [recent, setRecent] = useState([])
 
   useEffect(() => {
-    if (!user) {
-      setRecent([])
-      return
-    }
+    if (!user) return
     const unsubscribe = subscribeToRecent(
       user.uid,
       (items) => setRecent(items),

@@ -7,23 +7,19 @@ function Header() {
 
   const { count } = useCart()
 
-  const { user, logout } = useAuth()
+  const { user, role, logout } = useAuth()
 
   const navigate = useNavigate()
 
   // Handle logout.
   async function handleLogout() {
-
     const recentKey = user
       ? 'ce-recent-' + user.uid
       : null
-
     await logout()
-
     if (recentKey) {
       localStorage.removeItem(recentKey)
     }
-
     navigate('/')
   }
 
@@ -39,7 +35,9 @@ function Header() {
         <NavLink to="/" end>
           Vendors
         </NavLink>
-
+        {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
+        {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+        {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
         <NavLink to="/orders">
           My Orders
         </NavLink>
@@ -67,7 +65,6 @@ function Header() {
             Log in
           </NavLink>
         )}
-
       </nav>
     </header>
   )
