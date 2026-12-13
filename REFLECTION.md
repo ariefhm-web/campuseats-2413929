@@ -57,3 +57,25 @@ Users who is student can read role only, while users who is admin can read and w
 student changing a menu price? What actually stops it?
 
 Hiding the vendor button removes UI affordance, it does not prevent Firestore to be use. Student can open Devtools and open updateDoc() into the console. To handle this issues is on the Firestore rules. Set the vendor rule vendorOwner(vendorId) == request.auth.uid to write item changes. This rule will block student who try to attempt based on ownerUid and reject it before touch the database
+
+# Week 8 reflection
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+1- src/tests/ProtectedRoute.test.jsx. It mocks an unauthorized user to protected path and redirect guest to login instead rendering. It preventing authentication that can be bypass and block an unauthorized access.
+2-  src/tests/validation.test.js. It passes a pickupTime operating hours and check function to return an error. It prevent a submission of checkout if vendors are closed
+3-  src/tests/features.test.js. It ensures the user can still reviewd the history of their items. It preventing a duplication and replace older items
+
+2. Your deployment: the steps you ran, your live URL, and one 
+problem you hit (e.g. 404 on refresh) with its fix. 
+
+Deployment steps:
+1- Configure files package.json, vite.config.js and firebases files before preparing building app. Make sure all files are properly works before hosting.
+2-Use npm run build to bundle the files and use the firebase login and firebase init hosting with dist directory to configure as single-page app. And run firebase deploy with npm run deploy to get the URL website firebase hosting
+3- Try different role-based users to check everything that is working or not on their user side. Open firebase console to check the database, rules and authentication
+
+URL: https://campuseats-2413929.web.app/
+
+Problem & fix:
+When i try to run the app, the system show me an error on import of using Status.jsx on Layout.jsx. It display error on import loading from './Status.jsx'. The correct one is to wrap with import {loading} so it can properly work.
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+One decision i would make differently is to change how my features works. I would make different to a different component so it does not touching the React. With seperation, i can changes on that file without having to update the whole project and just render the component whatever the functions return. Before that, this feature causing the blank screen and make some adjustments on localStorage with try/catch error and falls back to the initial value. This will help function return the list unchanged when the item has no id.

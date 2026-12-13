@@ -37,3 +37,8 @@ One thing the AI got wrong and how I fixed it: none
 What I asked for:I asked Gemini to help me verify the codes based on the lab task and claude configure the files to check errors when try to run
 What I kept, changed or rejected, and why: I make changes on AuthProvider.jsx, vendors.js, App.jsx, orders.js and firestore.rules files where I mistakenly put the code on the wrong line and add new rules on firestore for personal features because it does not show when implementing new rules on firestore
 One thing the AI got wrong and how I fixed it: none
+
+## Week 8- Tool(s):Gemini and Claude
+What I asked for: I ask Gemini to explain testing for my personal feature while claude is to compile everything and run the app to find any errors
+What I kept, changed or rejected, and why: I change useRecentlyViewed file on addViewed and move to features.js so it can run the test directly without causing any errors
+One thing the AI got wrong and how I fixed it: none

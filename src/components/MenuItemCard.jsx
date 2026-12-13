@@ -1,3 +1,4 @@
+import { memo } from 'react'
 function MenuItemCard({ item, onAdd, onView }) {
   return (
     <article
@@ -41,4 +42,4 @@ function MenuItemCard({ item, onAdd, onView }) {
   )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)   // re-render only when item or onAdd change
