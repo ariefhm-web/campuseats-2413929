@@ -1,37 +1,37 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback } from 'react'
+import { useLocalStorage } from './useLocalStorage.js'
 import { useAuth } from './useAuth.js'
-import {
-  subscribeToRecent,
-  saveRecentlyViewed,
-  clearRecentlyViewed,
-} from '../services/recent.js'
+import { addRecentlyViewed } from '../features.js'
+
+const EMPTY_RECENT = []
 
 export function useRecentlyViewed() {
   const { user } = useAuth()
-  const [recent, setRecent] = useState([])
 
-  useEffect(() => {
-    if (!user) return
-    const unsubscribe = subscribeToRecent(
-      user.uid,
-      (items) => setRecent(items),
-      (err) => console.error('Failed to load recently viewed:', err),
-    )
-    return unsubscribe
-  }, [user])
+  const storageKey = user
+    ? 'ce-recent-' + user.uid
+    : 'ce-recent-guest'
 
-  const addViewed = useCallback(
-    async (item, vendor) => {
-      if (!user) return
-      await saveRecentlyViewed(user.uid, item, vendor)
-    },
-    [user],
+  const [savedRecent, setRecent] = useLocalStorage(
+    storageKey,
+    EMPTY_RECENT,
+    Boolean(user),
   )
 
-  const clearViewed = useCallback(async () => {
-    if (!user) return
-    await clearRecentlyViewed(user.uid)
-  }, [user])
+  const recent = user ? savedRecent : EMPTY_RECENT
 
-  return { recent, addViewed, clearViewed }
+  const addViewed = useCallback((item, vendor) => {
+    if (!user) return
+    setRecent((current) => addRecentlyViewed(current, item, vendor))
+  }, [setRecent, user])
+
+  const clearViewed = useCallback(() => {
+    setRecent([])
+  }, [setRecent])
+
+  return {
+    recent,
+    addViewed,
+    clearViewed,
+  }
 }
